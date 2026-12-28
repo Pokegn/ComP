@@ -18,21 +18,23 @@ long long int pow2_lb(long long int x) { return (x == (x&-x) ? x : (2 << msb(x))
 void solve(){
     int n; cin >> n;
     ll x; cin >> x;
-    vector<ll> a; rep(i,0,n) cin >> a[i];
+    vector<pair<ll, int>> a(n); rep(i,0,n) cin >> a[i].fi;
+    rep(i,0,n) a[i].se = i+1;
+    sort(all(a));
 
-    map<ll, vector<pii>> occ;
     rep(i,0,n){
-        rep(j, 0, i) occ[a[i]+a[j]].push_back({i,j});
-    }
+        rep(j,i+1,n){
+            auto it = lower_bound(all(a), (pair<ll, int>){x-a[i].fi-a[j].fi, -1});
+            if(x-a[i].fi-a[j].fi < 0) continue;
+            if(x-a[i].fi-a[j].fi > a[i].fi) continue;
 
-    rep(i, 0, n){
-        for(auto p: occ[x-a[i]]){
-            if(p.fi != i && p.se != i){
-                cout << i+1 << ' ' << p.fi+1 << ' ' << p.se+1 << endl;
+            if((*it).fi == x-a[i].fi-a[j].fi && (it - a.begin()) < i){
+                cout << a[i].se << ' ' << a[j].se << ' ' << (*it).se << endl;
                 return;
             }
         }
     }
+
     cout << "IMPOSSIBLE" << endl;
 
 }

@@ -25,7 +25,7 @@ void solve(){
         ll m = l + (r-l)/2;
 
         ll build = 0;
-        rep(i,0,n) build += m/a[i];
+        rep(i,0,n) build = min(t, build+m/a[i]);
         if(build >= t){
             r = m;
         }
